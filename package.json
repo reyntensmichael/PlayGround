@@ -1,7 +1,0 @@
-{
-  "name": "last-round",
-  "private": true,
-  "scripts": {
-    "build": "node build.js"
-  }
-}
