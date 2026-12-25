@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Ashen Crown</title>
+  <style>
+    :root { --ink:#d9d1bd; --muted:#948c7a; --gold:#c69b5c; --red:#a84c43; --panel:#171717; --line:#39372f; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink); background:#0d0d0c; font-family: Georgia, 'Times New Roman', serif; }
+    body:before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.16; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E"); }
+    .shell { min-height:100vh; display:grid; grid-template-columns:270px 1fr 280px; max-width:1500px; margin:auto; border-left:1px solid #282820; border-right:1px solid #282820; }
+    aside, main { position:relative; }
+    aside { background:rgba(18,18,16,.94); padding:28px 24px; }
+    .left { border-right:1px solid var(--line); }
+    .right { border-left:1px solid var(--line); }
+    .brand { color:var(--gold); font-size:12px; letter-spacing:3px; text-transform:uppercase; margin-bottom:44px; }
+    .portrait { height:130px; border:1px solid #514b3b; display:grid; place-items:center; margin-bottom:18px; background:radial-gradient(circle at 50% 38%,#302c24,#171714 68%); overflow:hidden; }
+    .portrait svg { width:110px; height:110px; }
+    h1 { margin:0 0 3px; font-size:25px; font-weight:normal; letter-spacing:.5px; }
+    .class { color:var(--muted); font-size:13px; font-style:italic; }
+    .statgrid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:25px 0; }
+    .stat { border-top:1px solid var(--line); padding-top:8px; }
+    .stat label { display:block; color:var(--muted); font-size:10px; letter-spacing:1.5px; text-transform:uppercase; }
+    .stat b { display:block; margin-top:3px; font-size:17px; font-weight:normal; }
+    .meter { height:5px; background:#292923; margin:18px 0 5px; }
+    .meter div { height:100%; width:100%; background:linear-gradient(90deg,#7e332d,var(--red)); transition:.35s; }
+    .meter-label { display:flex; justify-content:space-between; color:var(--muted); font-size:11px; }
+    main { min-height:100vh; background:linear-gradient(135deg,rgba(38,36,29,.28),rgba(10,10,9,.15)); padding:46px 54px 28px; display:flex; flex-direction:column; }
+    .location { color:var(--gold); text-transform:uppercase; letter-spacing:3px; font-size:11px; border-bottom:1px solid var(--line); padding-bottom:16px; }
+    #story { flex:1; max-width:760px; padding:32px 0 24px; font-size:19px; line-height:1.75; overflow-y:auto; }
+    #story p { margin:0 0 18px; }
+    #story p:first-letter { color:var(--gold); }
+    .choices { display:grid; gap:8px; max-width:760px; }
+    .choice { width:100%; text-align:left; border:1px solid #484337; background:#1a1a17; color:var(--ink); min-height:49px; padding:12px 15px 12px 42px; font-family:inherit; font-size:15px; cursor:pointer; position:relative; transition:.16s; }
+    .choice:before { content:"◆"; position:absolute; left:16px; color:var(--gold); font-size:9px; top:17px; }
+    .choice:hover { border-color:var(--gold); background:#24231d; transform:translateX(3px); }
+    .choice:disabled { opacity:.38; cursor:not-allowed; }
+    .right h2 { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); font-weight:normal; border-bottom:1px solid var(--line); padding-bottom:12px; }
+    .inventory { list-style:none; margin:0; padding:0; }
+    .inventory li { display:flex; justify-content:space-between; padding:11px 0; border-bottom:1px solid #302f29; font-size:14px; }
+    .inventory span:last-child { color:var(--muted); }
+    .quest { margin-top:28px; }
+    .quest-title { color:var(--gold); font-size:15px; margin-bottom:8px; }
+    .quest-desc { color:var(--muted); font-size:13px; line-height:1.5; }
+    .log { margin-top:24px; height:170px; overflow:hidden; color:#777363; font-size:12px; line-height:1.7; }
+    .fade { animation:fade .32s ease-out; } @keyframes fade { from { opacity:0; transform:translateY(4px); } }
+    @media (max-width:900px) { .shell { grid-template-columns:220px 1fr; } .right { display:none; } main { padding:36px 34px 24px; } }
+    @media (max-width:620px) { .shell { display:block; } .left { border-right:0; border-bottom:1px solid var(--line); padding:16px 20px; } .portrait { display:none; } .brand { margin-bottom:12px; } .statgrid { margin:12px 0 0; } main { min-height:calc(100vh - 205px); padding:24px 20px; } #story { font-size:17px; } }
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="left">
+    <div class="brand">Wayfarer’s Ledger</div>
+    <div class="portrait"><svg viewBox="0 0 120 120" fill="none" aria-label="Knight portrait"><path d="M60 11l28 15 7 31-12 30H37L25 57l7-31z" fill="#3a382f" stroke="#aaa087"/><path d="M40 47l20-21 20 21-5 42H45z" fill="#8c866f"/><path d="M45 49h30v17H45z" fill="#171816"/><path d="M50 56h20M60 48v22M41 83l19 9 19-9" stroke="#bdb395"/><path d="M34 39l26-27 26 27" stroke="#c3bda6"/><path d="M28 98h64M33 105h54" stroke="#6b6657"/></svg></div>
+    <h1 id="name">Ser Rowan</h1><div class="class">Wanderer · Level 1</div>
+    <div class="statgrid">
+      <div class="stat"><label>Strength</label><b id="str">14</b></div><div class="stat"><label>Cunning</label><b id="cun">12</b></div>
+      <div class="stat"><label>Resolve</label><b id="res">13</b></div><div class="stat"><label>Coin</label><b id="coin">18</b></div>
+    </div>
+    <div class="meter"><div id="healthbar"></div></div><div class="meter-label"><span>VITALITY</span><span id="health">30 / 30</span></div>
+  </aside>
+  <main>
+    <div class="location" id="location">The Road of Ash · Dusk</div>
+    <div id="story"></div>
+    <div class="choices" id="choices"></div>
+  </main>
+  <aside class="right">
+    <h2>Possessions</h2><ul class="inventory" id="inventory"></ul>
+    <div class="quest"><h2>Active Quest</h2><div class="quest-title" id="questTitle">The Broken Oath</div><div class="quest-desc" id="questDesc">Find the Drowned Abbey and discover why the last bell tolls.</div></div>
+    <div class="log" id="log"></div>
+  </aside>
+</div>
+<script>
+const state={hp:30,maxHp:30,coin:18,str:14,cun:12,res:13,items:['Iron blade','Old map','Oil flask'],scene:'road'};
+const scenes={
+ road:{loc:'The Road of Ash · Dusk',text:['The sun has surrendered behind a veil of cinders. Before you, the old road descends toward the Drowned Abbey, its crooked spire rising from a lake of black reeds.','At the roadside, a lone courier crouches over a broken cart. Rain begins its slow, patient drumming.'],choices:[['Help the courier','courier'],['Take the eastern trail','trail'],['Enter the ruins ahead','ruins']]},
+ courier:{loc:'Ash Road · The Broken Cart',text:['“Bandits,” the courier whispers. Two dead horses lay among the reeds. He presses a wax seal into your palm—a stag devoured by flame.','His hands tremble. “If the abbess receives this, the village may yet survive.”'],choices:[['Promiseto carry the seal','promise'],['Search the cart first','search'],['Leave him and continue','ruins']]},
+ promise:{loc:'Ash Road · An Oath Spoken',text:['The courier nods, relief softening his face. “Then one oath remains.” He tells you the eastern trail is watched, but the abbey itself is worse.','The words settle over you like armor.'],choices:[['Take the eastern trail','trail'],['Advance to the abbey','ruins']],effect:s=>{s.items.push('Waxen seal');log('A new oath weighs upon you.')}},
+ search:{loc:'Ash Road · Among the Reeds',text:['You find 7 silver pennies beneath a shattered crate and a flask of pale firewater. The courier says nothing. Somewhere beyond the fog, an old bell groans.'],choices:[['Take the eastern trail','trail'],['Carry the courier’s seal','promiseSearch']],effect:s=>{s.coin+=7;s.items.push('Firewater');log('You gained 7 coin and firewater.')}},
+ promiseSearch:{loc:'Ash Road · A Watched Road',text:['The courier offers you his seal and asks whether you mean to keep it. You answer honestly: you have come this far because of him, not in spite of it.','He gives you directions: the eastern trail will spare you the tollkeeper, but a stone door beneath the trees must be crossed.'],choices:[['Follow the eastern trail','trail'],['Walk on to the abbey','ruins']],effect:s=>{s.items.push('Waxen seal');log('The courier’s seal is in your keeping.')}},
+ trail:{loc:'The Eastern Trail · Hollow Wood',text:['The trees tighten around the road until daylight becomes a rumor. A tollgate stands across the path, tended by a creature wearing the robes of a knight.','“One memory for passage,” it croaks.'],choices:[['Pay with an old memory','memory'],['Fight the gatewarden','fight'],['Turn back toward the abbey','ruins']]},
+ memory:{loc:'The Eastern Trail · Forgotten Morning',text:['You surrender the memory of your childhood field. The gatewarden’s crown dims. Beyond it, you glimpse a shore where the abbey bell swings in the wind.','Something in you feels lighter. And older.'],choices:[['Cross beneath the gate','shore'],['Run toward the bell','ruins']],effect:s=>{log('A memory was surrendered.')}},
+ fight:{loc:'Hollow Wood · A Violent Choice',text:['The gatewarden draws a rusted blade with impossible grace. Your first blow catches his shoulder. His reply opens a bright line across your ribs.','The creature staggers—but will not yield.'],choices:[['Strike with all your strength','victory'],['Offer the waxen seal','sealVictory']],effect:s=>{s.hp-=9;log('You lost 9 vitality in combat.')}},
+ shore:{loc:'The Sunken Shore · Beneath the Bell',text:['The eastern trail ends on a drowned stair. A bronze door waits below, green with age. In the water, a pale hand opens and closes around a silver key.','Above you, the abbey’s bell begins to toll.'],choices:[['Reach for the key','key'],['Force open the bronze door','door']],effect:s=>{s.res+=1;log('Resolve increased.')}},
+ key:{loc:'The Sunken Shore · Silver Key',text:['You wade into the cold lake and free the key from a drowned hand. The fingers are delicate as a child’s, and the ring bears the royal stag.','On the key is a notch shaped like a broken crown.'],choices:[['Unlock the bronze door','door'],['Climb toward the abbey gate','ruins']],effect:s=>{s.items.push('Silver key');log('You recovered the royal key.')}},
+ victory:{loc:'Hollow Wood · The Fallen Warden',text:['The gatewarden falls, but not before striking you again. Behind him lies a muddy pass leading to the drowned shore.','For a moment, you hear your father’s voice in the leaves.'],choices:[['Press onward','shore']],effect:s=>{s.hp-=5;log('The gatewarden dealt a final blow.')}},
+ sealVictory:{loc:'Hollow Wood · The Broken Promise',text:['The gatewarden sees the waxen stag and kneels. “Royal blood,” it says. The seal buys passage, but at the tollgate you hear the courier’s voice: he was never meant to reach the village.','You move onward with a sharper understanding of duty.'],choices:[['Proceed to the drowned shore','shore']],effect:s=>{log('The royal seal opened a path.')}},
+ door:{loc:'Beneath the Abbey · The Oath Chamber',text:['The bronze door opens onto a circular crypt. At its center rests a sword, point-down in a bed of black salt. Around it, portraits of forgotten kings turn their faces away.','The last bell falls silent.'],choices:[['Draw the sword','sword'],['Read the oath in the stone','oath']]},
+ ruins:{loc:'Drowned Abbey · The Outer Gate',text:['The abbey gate is sealed. From within come the scrape of a heavy chain and the whisper of many voices.','A woman in gray appears in an upper window. “Do not draw the crown,” she warns. “It remembers every hand.”'],choices:[['Call for the abbess','abbess'],['Find a side entrance','door'],['Wait beneath the bell','bell']]},
+ abbess:{loc:'Drowned Abbey · The Ledger Hall',text:['The abbess descends through a curtain of dust. She is pale, blind, and impossibly old. In her hands she holds the broken half of a crown.','“The seal was meant to end the kingdom,” she says. “You carry it into this place and have become my last witness.”'],choices:[['Ask why the bell tolls','bellTruth'],['Give her the waxen seal','ending'],['Draw the buried sword','door']]},
+ bell:{loc:'Drowned Abbey · Beneath the Bell',text:['You wait as the great bell descends into view, chained but swaying. Beneath it lies the entrance to a stone stair.','A rusted lever could lower the bell—or ring it once more.'],choices:[['Ring the bell','bellTruth'],['Descend the stair','door']]},
+ bellTruth:{loc:'Drowned Abbey · The Crown’s Secret',text:['The bell tolls once. Across the country, a thousand sleeping monsters rise. But in the abbey, a hidden truth opens: the crown was never lost—it was buried inside the sword.','The kingdom’s future has become a choice of hands.'],choices:[['Claim the crown','ending'],['Destroy the sword','destroy']]},
+ oath:{loc:'The Oath Chamber · Inscribed Stone',text:['The inscription names the bearer of the sword as both shield and executioner. To draw it is to bind your life to the crown—and to become the kingdom’s final defense.','A blood-red seam crosses the blade.'],choices:[['Swear the oath','ending'],['Break the sword','destroy']]},
+ sword:{loc:'The Oath Chamber · The Ashen Blade',text:['You take the sword. At once, every portrait turns toward you. The crown of ashes blooms above the chamber, patient and dreadful.','There is no way to hold a kingdom without being held by it.'],choices:[['Place the crown upon yourself','ending'],['Break the sword and crown','destroy']]},
+ ending:{loc:'The Ashen Crown · Dawn',text:['By dawn, the kingdom has a name upon every tongue again. You stand upon the abbey steps beneath a sky of gold and smoke.','The road ahead is full of enemies, promises, and uncertain peace—but it is yours to choose.','ENDING: The Keeper of the Realm'],choices:[['Begin again','road']]},
+ destroy:{loc:'The Ashen Abbey · The Empty Throne',text:['The sword breaks. The crown falls silent, and for the first time in three hundred years, no one hears the old bells in their dreams.','At dawn, the villagers emerge from hiding. No king remains—but perhaps no kingdom needs one.','ENDING: The Crownless Dawn'],choices:[['Begin again','road']]}
+};
+function log(t){const el=document.getElementById('log');el.innerHTML='<div>'+t+'</div>'+el.innerHTML}
+function render(){const s=scenes[state.scene];document.getElementById('location').textContent=s.loc;const story=document.getElementById('story');story.className='fade';story.innerHTML=s.text.map(p=>'<p>'+p+'</p>').join('');const choices=document.getElementById('choices');choices.innerHTML='';s.choices.forEach(([label,id])=>{const b=document.createElement('button');b.className='choice';b.textContent=label;b.onclick=()=>{state.scene=id;if(scenes[id].effect)scenes[id].effect(state);if(id==='road'&&state.scene==='road'){state.hp=30;state.items=['Iron blade','Old map','Oil flask'];state.coin=18;log('A new journey begins.')}render();};choices.appendChild(b)});document.getElementById('health').textContent=state.hp+' / '+state.maxHp;document.getElementById('healthbar').style.width=(100*state.hp/state.maxHp)+'%';document.getElementById('coin').textContent=state.coin;document.getElementById('res').textContent=state.res;document.getElementById('inventory').innerHTML=state.items.map(x=>'<li><span>'+x+'</span><span>—</span></li>').join('')}
+render();log('The road opens before you.');
+</script>
+</body>
+</html>
